@@ -142,6 +142,7 @@ TELINK_SOURCES := \
 	custom_zcl/zcl_cover_switch_config.c \
 	custom_zcl/zcl_window_covering_custom.c \
 	patch_sdk/drv_nv.c
+	hal/bl0942.c \
 
 # Common source files (shared with Silicon Labs build)
 COMMON_SOURCES := \
@@ -165,6 +166,7 @@ COMMON_SOURCES := \
 	$(SRC_DIR)/zigbee/cover_switch_cluster.c \
 	$(SRC_DIR)/zigbee/cover_cluster.c \
 	$(SRC_DIR)/zigbee/battery_cluster.c 
+	$(SRC_DIR)/zigbee/energy_cluster.c \
 
 # All application sources
 ALL_TELINK_SOURCES := $(TELINK_SOURCES) $(COMMON_SOURCES)
