@@ -54,11 +54,12 @@ void hal_bl0942_init(hal_gpio_pin_t rx_pin) {
 
     uart_reset();
     // 24MHz system clock -> 4800 baud: bwpc = 9, div = 24000000 / (10 * 4800) - 1 = 499
-    uart_init(499, 9, PARITY_NONE, STOP_BIT_ONE);
+    uart_init(499, 9, UART_PARITY_NONE, UART_STOP_BIT_ONE);
     uart_recbuff_init((unsigned char *)uart_rx_buf, sizeof(uart_rx_buf));
-    uart_dma_enable(1, 0); // Enable RX DMA, disable TX DMA
+    uart_dma_enable(1, 0);
     irq_set_mask(FLD_IRQ_DMA_EN);
     dma_chn_irq_enable(FLD_DMA_CHN_UART_RX, 1);
+
 
     bl0942_initialized = true;
 }
