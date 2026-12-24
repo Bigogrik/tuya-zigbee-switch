@@ -114,7 +114,7 @@ void hal_zigbee_init(hal_zigbee_endpoint *endpoints, uint8_t endpoints_cnt) {
             for (uint8_t a = 0; a < cl->attribute_count; a++) {
                 ep_attrs[a].id     = cl->attributes[a].attribute_id;
                 ep_attrs[a].type   = cl->attributes[a].data_type_id;
-                ep_attrs[a].access = cl->attributes[a].access;
+                ep_attrs[a].access = cl->attributes[a].flag;
                 ep_attrs[a].data   = cl->attributes[a].value;
             }
             attrs_used += cl->attribute_count;
@@ -129,10 +129,7 @@ void hal_zigbee_init(hal_zigbee_endpoint *endpoints, uint8_t endpoints_cnt) {
 }
 
 void hal_zigbee_notify_attribute_changed(uint8_t endpoint, uint16_t cluster_id, uint16_t attribute_id) {
-    zcl_reportingTab_t *pEntry = zcl_reportingEntryGet(endpoint, cluster_id, attribute_id);
-    if (pEntry) {
-        zcl_report(endpoint, cluster_id, attribute_id);
-    }
+    bdb_attrChangedNotify(endpoint, cluster_id, attribute_id);
 }
 
 hal_zigbee_status_t hal_zigbee_send_cmd_to_bindings(const hal_zigbee_cmd *cmd) {
@@ -144,6 +141,6 @@ hal_zigbee_status_t hal_zigbee_send_cmd_to_bindings(const hal_zigbee_cmd *cmd) {
     u8 seqNum = ZCL_SEQ_NUM;
     zcl_sendCmd(cmd->endpoint, &dstEpInfo, cmd->cluster_id, cmd->command_id,
                 TRUE, cmd->direction, cmd->disable_default_rsp,
-                cmd->manufacturer_code, seqNum, cmd->payload_len, cmd->payload);
+                cmd->manufacturer_code, seqNum, cmd->payload_len, (u8 *)cmd->payload);
     return HAL_ZIGBEE_OK;
 }
