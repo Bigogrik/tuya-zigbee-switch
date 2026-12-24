@@ -1,4 +1,3 @@
-#include "app_cfg.h"
 #pragma pack(push, 1)
 #include "tl_common.h"
 #include "zb_api.h"
@@ -63,12 +62,6 @@ static cluster_registerFunc_t get_register_func_by_cluster_id(u16 cluster_id) {
     }
     if (cluster_id == ZCL_CLUSTER_GEN_POLL_CONTROL) {
         return zcl_pollCtrl_register;
-    }
-    if (cluster_id == 0x0B04) {
-        return zcl_electricalMeasurement_register;
-    }
-    if (cluster_id == 0x0702) {
-        return zcl_metering_register;
     }
     return NULL;
 }
