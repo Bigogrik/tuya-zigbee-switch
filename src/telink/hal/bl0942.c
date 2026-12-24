@@ -23,16 +23,7 @@ void hal_bl0942_init(hal_gpio_pin_t rx_pin) {
         return;
     }
 
-    if (rx_pin == HAL_GPIO_PC3) {
-        uart_gpio_set(UART_TX_PC2, UART_RX_PC3);
-    } else if (rx_pin == HAL_GPIO_PB7) {
-        uart_gpio_set(UART_TX_PB1, UART_RX_PB7);
-    } else if (rx_pin == HAL_GPIO_PD3) {
-        uart_gpio_set(UART_TX_PD0, UART_RX_PD3);
-    } else {
-        return;
-    }
-
+    uart_gpio_set(UART_TX_PC2, UART_RX_PC3);
     uart_reset();
     uart_init(499, 9, 0, 0);
     uart_recbuff_init((unsigned char *)uart_rx_buf, sizeof(uart_rx_buf));
