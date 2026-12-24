@@ -15,24 +15,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential git wget unzip python3 python3-pip python3-venv yq
+          python3 -m venv .venv
+          source .venv/bin/activate
+          pip install pyyaml jinja2
 
-      - name: Install SDK and Toolchain
+      - name: Install Telink SDK and Toolchain
         run: |
-          make setup
+          make -C src/telink tools/all
 
       - name: Clear out index files
         run: |
-          [ -f .venv/bin/activate ] && source .venv/bin/activate || true
+          source .venv/bin/activate
           make -f tools.mk clean_index
 
       - name: Build for YNTDQ board
         run: |
-          [ -f .venv/bin/activate ] && source .venv/bin/activate || true
+          source .venv/bin/activate
           BOARD=MODULE_YNTDQ_TS0001 DEVICE_TYPE=router make board/build || exit 1
 
       - name: Update Z2M converters
         run: |
-          [ -f .venv/bin/activate ] && source .venv/bin/activate || true
+          source .venv/bin/activate
           make -f tools.mk update_z2m
 
       - name: Upload firmware artifact
