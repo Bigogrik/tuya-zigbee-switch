@@ -124,8 +124,11 @@ void parse_config() {
             // PD<N> sets the relays pulse delay in milliseconds.
             pulse_delay_ms = (uint16_t)parse_int(entry + 2);
         } else if (entry[0] == 'L' && entry[1] == 'P') {
-            // LP<N> sets the relays latching pulse duration in milliseconds.
+            // LP<N> sets the relays latching pulse duration in milliseconds.            
             relay_pulse_ms = (uint16_t)parse_int(entry + 2);
+        } else if (entry[0] == 'U') {
+            bl0942_rx_pin = hal_gpio_parse_pin(entry + 1);
+            energy_cluster_init(&energy_cluster, bl0942_rx_pin);
         } else if (entry[0] == 'D' && entry[1]) {
             // D<N> sets the global debounce duration in milliseconds.
             debounce_ms = (uint16_t)parse_int(entry + 1);
@@ -338,6 +341,9 @@ void parse_config() {
 
     hal_ota_cluster_setup(&endpoints[0].clusters[endpoints[0].cluster_count]);
     endpoints[0].cluster_count++;
+    if (bl0942_rx_pin != HAL_INVALID_PIN) {
+        energy_cluster_add_to_endpoint(&energy_cluster, &endpoints[0]);
+    }
 
     // Add battery cluster for battery-powered devices
     if (battery.pin != HAL_INVALID_PIN) {
