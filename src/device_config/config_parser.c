@@ -1,3 +1,4 @@
+#include "zigbee/energy_cluster.h"
 #include "hal/gpio.h"
 #include "hal/printf_selector.h"
 #include "hal/zigbee.h"
@@ -73,6 +74,9 @@ battery_t battery = {
     .voltage_min =            2000,
     .voltage_max =            3000,
 };
+
+hal_gpio_pin_t bl0942_rx_pin = HAL_INVALID_PIN;
+zigbee_energy_cluster energy_cluster;
 
 uint32_t parse_int(const char *s);
 char *seek_until(char *cursor, char needle);
