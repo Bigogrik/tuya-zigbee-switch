@@ -7,11 +7,11 @@
 #define BL0942_PACKET_LEN    23
 #define BL0942_HEADER        0x55
 
-#define BL0942_V_DIV         7399ULL
-#define BL0942_I_DIV         306ULL
-#define BL0942_W_DIV         3537LL
-#define BL0942_E_MUL         1186ULL
-#define BL0942_E_DIV         10000ULL
+#define BL0942_V_DIV         7399U
+#define BL0942_I_DIV         306U
+#define BL0942_W_DIV         3537
+#define BL0942_E_MUL         118U
+#define BL0942_E_DIV         1000U
 
 static bool          bl0942_initialized = false;
 static bl0942_data_t last_data          = { 0 };
@@ -56,14 +56,14 @@ static bool parse_packet(const uint8_t *pkt, bl0942_data_t *out) {
     }
     uint32_t cf_raw = (uint32_t)pkt[13] | ((uint32_t)pkt[14] << 8) | ((uint32_t)pkt[15] << 16);
 
-    out->voltage_dv = (uint16_t)((uint64_t)v_raw / BL0942_V_DIV);
-    out->current_ma = (uint16_t)((uint64_t)i_raw / BL0942_I_DIV);
-    int32_t watts   = (int32_t)(w_raw / BL0942_W_DIV);
+    out->voltage_dv = (uint16_t)(v_raw / BL0942_V_DIV);
+    out->current_ma = (uint16_t)(i_raw / BL0942_I_DIV);
+    int32_t watts   = w_raw / BL0942_W_DIV;
     if (watts < 0) {
         watts = -watts;
     }
     out->power_w   = (int16_t)watts;
-    out->energy_wh = (uint32_t)(((uint64_t)cf_raw * BL0942_E_MUL) / BL0942_E_DIV);
+    out->energy_wh = (uint32_t)((cf_raw * BL0942_E_MUL) / BL0942_E_DIV);
     out->valid     = true;
     return true;
 }
