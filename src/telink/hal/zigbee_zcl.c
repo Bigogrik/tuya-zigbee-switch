@@ -3,6 +3,8 @@
 #include "zb_api.h"
 #include "zcl_cover_switch_config.h"
 #include "zcl_include.h"
+#include "measument_sensing/zcl_electrical_measurement.h"
+#include "smart_energy/zcl_metering.h"
 #include "zcl_multistate_input.h"
 #include "zcl_window_covering_custom.h"
 #include "zcl_onoff_configuration.h"
