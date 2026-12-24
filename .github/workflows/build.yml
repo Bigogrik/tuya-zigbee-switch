@@ -57,32 +57,32 @@ jobs:
 
     - name: Clear out index files
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         make tools/clean_z2m_index 
 
     - name: Build for YNTDQ board
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         BOARD=MODULE_YNTDQ_TS0001 DEVICE_TYPE=router make board/build || exit 1
 
     - name: Update Z2M converters
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         make tools/update_converters
 
     - name: Update ZHA quirks
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         make tools/update_zha_quirk
 
     - name: Update HOMEd extensions
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         make tools/update_homed_extension
 
     - name: Update supported_devices.md
       run: |
-        source .venv/bin/activate
+        [ -f .venv/bin/activate ] && source .venv/bin/activate || true
         make tools/update_supported_devices
 
     - name: Commit changes
